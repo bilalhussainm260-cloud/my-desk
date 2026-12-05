@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div class="rise"><h1>My desk</h1><p class="hi mute" id="hi">Good day. Here is what's on your desk.</p></div>
+  <div class="clock rise" style="--d:1"><b id="time">--:--</b><span class="mute" id="date"></span><br><span class="sync" id="sync"><i></i><span id="syncT">Connecting…</span></span></div>
+</div></header>
+
+<nav class="band" style="padding-top:8px" aria-label="Sections"><div class="wrap uses">
+  <a class="use rise" style="--d:2" href="#today"><h3>Today <span>→</span></h3><p>Add a few tasks, mark them done and see what's next.</p></a>
+  <a class="use rise" style="--d:3" href="#quick"><h3>Quick links <span>→</span></h3><p>Keep your most-used websites one click away.</p></a>
+  <a class="use rise" style="--d:4" href="#jot"><h3>Notes <span>→</span></h3><p>Jot down ideas or reminders you don't want to lose.</p></a>
+  <a class="use rise" style="--d:5" href="#tools"><h3>Tools <span>→</span></h3><p>Small utilities like a unit converter and a recipe scaler.</p></a>
+</div></nav>
+
+<main class="band" style="padding-top:0"><div class="wrap grid">
+  <section class="card rise" style="--d:4" id="today">
+    <div class="head">
+      <div><h2>Today</h2><p class="mute" id="sum">0 of 0 done</p></div>
+      <div class="ring"><svg viewBox="0 0 84 84"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" id="arc" cx="42" cy="42" r="36"/></svg><b id="pct">0%</b></div>
+    </div>
+    <div class="next" id="next"><small>Up next</small><span id="nextT"></span></div>
+    <form class="row" id="tForm"><input id="tIn" placeholder="Add a task and press Enter" autocomplete="off" aria-label="New task"><button class="btn">Add</button></form>
+    <ul id="tasks"></ul>
+    <div class="foot"><span class="mute">Click a task to edit it.</span><button class="link-btn" id="clearDone" type="button">Clear finished</button></div>
+  </section>
+
+  <div class="col">
+    <section class="card rise" style="--d:5" id="quick">
+      <div class="head"><h2>Quick links</h2></div>
+      <div id="links"></div>
+      <details class="add"><summary>Add a link</summary>
+        <form id="lForm"><input id="lName" placeholder="Name" aria-label="Link name"><input id="lUrl" placeholder="example.com" aria-label="Link address"><button class="btn">Save</button></form>
+      </details>
+    </section>
+    <section class="card rise" style="--d:6" id="jot">
+      <div class="head"><h2>Notes</h2><input id="nSearch" placeholder="Search notes" style="max-width:170px" aria-label="Search notes"></div>
+      <form id="nForm"><textarea id="nIn" placeholder="An idea, a reminder, a phone number…" aria-label="New note"></textarea>
+        <div class="foot" style="margin-top:8px"><span class="mute">Ctrl + Enter to save</span><button class="btn">Save note</button></div></form>
+      <div id="notes"></div>
+    </section>
+  </div>
+</div></main>
+
+<section class="band" id="tools" style="padding-top:12px"><div class="wrap">
+  <div class="head rise" style="--d:6"><h2>Tools</h2></div>
+  <div class="tools">
+    <div class="card rise" style="--d:7">
+      <h3>Unit converter</h3>
+      <div class="seg" id="cats" style="margin-top:12px"></div>
+      <div class="conv">
+        <input id="cVal" type="number" value="5" step="any" aria-label="Value">
+        <select id="cFrom" aria-label="From unit"></select>
+        <button class="swap" id="swap" type="button" aria-label="Swap units">⇄</button>
+        <select id="cTo" aria-label="To unit"></select>
+      </div>
+      <p class="out" id="cOut">–</p>
+    </div>
+    <div class="card rise" style="--d:8">
+      <h3>Recipe scaler</h3>
+      <div class="srv" style="margin-top:12px">
+        <label for="sFrom">Recipe serves<input id="sFrom" type="number" min="1" value="4"></label>
+        <label for="sTo">You need<input id="sTo" type="number" min="1" value="6"></label>
+      </div>
+      <textarea id="ing" aria-label="Ingredients, one per line" rows="5">2 cups flour
+1 1/2 tsp baking powder
+3/4 cup milk
+2 eggs
+½ tsp salt
+Butter for the pan</textarea>
+      <ul id="scaled"></ul>
+    </div>
+    <div class="card soon rise" style="--d:9">
+      <h3>Room for more</h3>
+      <p class="mute">This drawer is for small helpers you add later. Ideas that fit here:</p>
+      <ul><li>Focus timer</li><li>Tip and bill splitter</li><li>Currency rates</li><li>Word counter</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band site"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;width:100%">
+  <span>My desk · data is stored by the server in data.json</span><button class="link-btn" id="reset" type="button">Reset to sample content</button>
+</div></footer>
+
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undo" type="button">Undo</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>

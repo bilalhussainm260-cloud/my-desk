@@ -1,0 +1,11 @@
+{
+  "name": "my-desk",
+  "version": "1.0.0",
+  "description": "A personal desk: tasks, quick links, notes and small tools, with a Node.js backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT"
+}

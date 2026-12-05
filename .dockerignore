@@ -1,0 +1,13 @@
+# Keep the image small and don't bake local data into it
+node_modules
+npm-debug.log
+data.json
+data.json.tmp
+data/
+artifact-version.html
+.git
+.vscode
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md

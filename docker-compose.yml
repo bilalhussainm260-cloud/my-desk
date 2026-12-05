@@ -1,0 +1,13 @@
+services:
+  my-desk:
+    build: .
+    image: my-desk:latest
+    container_name: my-desk
+    ports:
+      - "3000:3000"
+    volumes:
+      - desk-data:/app/data   # tasks, links and notes are kept here
+    restart: unless-stopped
+
+volumes:
+  desk-data:

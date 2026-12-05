@@ -1,0 +1,14 @@
+# Personal data saved by the server
+data.json
+data.json.tmp
+data/
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+*.log
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
