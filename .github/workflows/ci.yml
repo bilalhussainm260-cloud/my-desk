@@ -1,0 +1,89 @@
+name: CI
+
+# Run on every push to any branch, on pull requests, and by hand from the Actions tab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# A new push cancels the still-running check of the previous push on the same branch
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    name: Build image and smoke-test container
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    env:
+      IMAGE: my-desk:ci
+      CONTAINER: my-desk-ci
+      URL: http://localhost:3000
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build --pull -t "$IMAGE" .
+
+      - name: Start container
+        run: docker run -d --name "$CONTAINER" -p 3000:3000 "$IMAGE"
+
+      - name: Wait for the server to start
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$URL/"; then
+              echo "Server is up after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::Server did not respond within 30 seconds"
+          exit 1
+
+      - name: Check the homepage responds
+        run: |
+          status=$(curl -s -o page.html -w '%{http_code}' "$URL/")
+          echo "Homepage returned HTTP $status"
+          test "$status" = "200" || { echo "::error::Expected 200, got $status"; exit 1; }
+          grep -q '<title>My desk</title>' page.html || { echo "::error::Homepage is missing the My desk title"; exit 1; }
+
+      - name: Check CSS and JavaScript load
+        run: |
+          for f in style.css script.js; do
+            curl -fsS -o /dev/null "$URL/$f" || { echo "::error::$f did not load"; exit 1; }
+            echo "$f OK"
+          done
+
+      - name: Check the API works
+        run: |
+          curl -fsS "$URL/api/desk" -o desk.json
+          jq -e '(.tasks | type == "array") and (.links | type == "array") and (.notes | type == "array")' desk.json
+          # Add a task, read it back, delete it
+          curl -fsS -X POST "$URL/api/tasks" -H 'Content-Type: application/json' -d '{"id":"ci-test","t":"CI test task"}'
+          curl -fsS "$URL/api/tasks/ci-test" | jq -e '.t == "CI test task"'
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "$URL/api/tasks/ci-test")
+          test "$code" = "204" || { echo "::error::Delete returned $code"; exit 1; }
+
+      - name: Wait for Docker healthcheck to report healthy
+        run: |
+          for i in $(seq 1 24); do
+            state=$(docker inspect -f '{{.State.Health.Status}}' "$CONTAINER")
+            echo "Health: $state"
+            [ "$state" = "healthy" ] && exit 0
+            [ "$state" = "unhealthy" ] && { echo "::error::Container is unhealthy"; exit 1; }
+            sleep 5
+          done
+          echo "::error::Container never became healthy"
+          exit 1
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs "$CONTAINER" || true
+
+      - name: Remove container
+        if: always()
+        run: docker rm -f "$CONTAINER" || true
