@@ -11,19 +11,19 @@
 </head>
 <body>
 <header class="band"><div class="wrap top">
-  <div class="rise"><h1>My desk</h1><p class="hi mute" id="hi">Good day. Here is what's on your desk.</p></div>
-  <div class="clock rise" style="--d:1"><b id="time">--:--</b><span class="mute" id="date"></span><br><span class="sync" id="sync"><i></i><span id="syncT">Connecting…</span></span></div>
+  <div><h1>My desk</h1><p class="hi mute" id="hi">Tasks, links and notes in one place.</p></div>
+  <div class="clock"><b id="time">--:--</b><span class="mute" id="date"></span><br><span class="sync" id="sync"><i></i><span id="syncT">Connecting…</span></span></div>
 </div></header>
 
 <nav class="band" style="padding-top:8px" aria-label="Sections"><div class="wrap uses">
-  <a class="use rise" style="--d:2" href="#today"><h3>Today <span>→</span></h3><p>Add a few tasks, mark them done and see what's next.</p></a>
-  <a class="use rise" style="--d:3" href="#quick"><h3>Quick links <span>→</span></h3><p>Keep your most-used websites one click away.</p></a>
-  <a class="use rise" style="--d:4" href="#jot"><h3>Notes <span>→</span></h3><p>Jot down ideas or reminders you don't want to lose.</p></a>
-  <a class="use rise" style="--d:5" href="#tools"><h3>Tools <span>→</span></h3><p>Small utilities like a unit converter and a recipe scaler.</p></a>
+  <a class="use" href="#today"><h3>Today <span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></h3><p>Add a few tasks, mark them done and see what's next.</p></a>
+  <a class="use" href="#quick"><h3>Quick links <span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></h3><p>Keep your most-used websites one click away.</p></a>
+  <a class="use" href="#jot"><h3>Notes <span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></h3><p>Jot down ideas or reminders you don't want to lose.</p></a>
+  <a class="use" href="#tools"><h3>Tools <span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></h3><p>Small utilities like a unit converter and a recipe scaler.</p></a>
 </div></nav>
 
 <main class="band" style="padding-top:0"><div class="wrap grid">
-  <section class="card rise" style="--d:4" id="today">
+  <section class="card" id="today">
     <div class="head">
       <div><h2>Today</h2><p class="mute" id="sum">0 of 0 done</p></div>
       <div class="ring"><svg viewBox="0 0 84 84"><circle class="bgc" cx="42" cy="42" r="36"/><circle class="fg" id="arc" cx="42" cy="42" r="36"/></svg><b id="pct">0%</b></div>
@@ -35,14 +35,14 @@
   </section>
 
   <div class="col">
-    <section class="card rise" style="--d:5" id="quick">
+    <section class="card" id="quick">
       <div class="head"><h2>Quick links</h2></div>
       <div id="links"></div>
       <details class="add"><summary>Add a link</summary>
         <form id="lForm"><input id="lName" placeholder="Name" aria-label="Link name"><input id="lUrl" placeholder="example.com" aria-label="Link address"><button class="btn">Save</button></form>
       </details>
     </section>
-    <section class="card rise" style="--d:6" id="jot">
+    <section class="card" id="jot">
       <div class="head"><h2>Notes</h2><input id="nSearch" placeholder="Search notes" style="max-width:170px" aria-label="Search notes"></div>
       <form id="nForm"><textarea id="nIn" placeholder="An idea, a reminder, a phone number…" aria-label="New note"></textarea>
         <div class="foot" style="margin-top:8px"><span class="mute">Ctrl + Enter to save</span><button class="btn">Save note</button></div></form>
@@ -52,20 +52,20 @@
 </div></main>
 
 <section class="band" id="tools" style="padding-top:12px"><div class="wrap">
-  <div class="head rise" style="--d:6"><h2>Tools</h2></div>
+  <div class="head"><h2>Tools</h2></div>
   <div class="tools">
-    <div class="card rise" style="--d:7">
+    <div class="card">
       <h3>Unit converter</h3>
       <div class="seg" id="cats" style="margin-top:12px"></div>
       <div class="conv">
         <input id="cVal" type="number" value="5" step="any" aria-label="Value">
         <select id="cFrom" aria-label="From unit"></select>
-        <button class="swap" id="swap" type="button" aria-label="Swap units">⇄</button>
+        <button class="swap" id="swap" type="button" aria-label="Swap units"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h11l-3-3M14 11H3l3 3"/></svg></button>
         <select id="cTo" aria-label="To unit"></select>
       </div>
-      <p class="out" id="cOut">–</p>
+      <p class="out" id="cOut">&nbsp;</p>
     </div>
-    <div class="card rise" style="--d:8">
+    <div class="card">
       <h3>Recipe scaler</h3>
       <div class="srv" style="margin-top:12px">
         <label for="sFrom">Recipe serves<input id="sFrom" type="number" min="1" value="4"></label>
@@ -79,7 +79,7 @@
 Butter for the pan</textarea>
       <ul id="scaled"></ul>
     </div>
-    <div class="card soon rise" style="--d:9">
+    <div class="card soon">
       <h3>Room for more</h3>
       <p class="mute">This drawer is for small helpers you add later. Ideas that fit here:</p>
       <ul><li>Focus timer</li><li>Tip and bill splitter</li><li>Currency rates</li><li>Word counter</li></ul>

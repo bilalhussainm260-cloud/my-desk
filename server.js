@@ -1,4 +1,4 @@
-// My desk — backend server.
+// My desk backend server.
 // Plain Node.js, no packages needed. Serves the website from /public
 // and stores tasks, links and notes in data.json through a small REST API.
 //
@@ -37,7 +37,7 @@ const sample = () => ({
     { id: id(), name: 'YouTube', url: 'https://youtube.com' },
     { id: id(), name: 'GitHub', url: 'https://github.com' },
     { id: id(), name: 'Calendar', url: 'https://calendar.google.com' },
-    { id: id(), name: 'Claude', url: 'https://claude.ai' },
+    { id: id(), name: 'Maps', url: 'https://maps.google.com' },
     { id: id(), name: 'Wikipedia', url: 'https://wikipedia.org' }
   ],
   notes: [

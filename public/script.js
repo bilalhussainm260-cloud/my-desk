@@ -1,4 +1,4 @@
-// My desk — front end. Talks to the backend in server.js through /api.
+// My desk front end. Talks to the backend in server.js through /api.
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -30,12 +30,12 @@ async function api(method, path, body) {
 }
 
 /* ---------- clock + greeting ---------- */
-const tick = () => {
+const hello=()=>{const h=new Date().getHours(),left=S.tasks.filter(t=>!t.done).length;$('#hi').textContent=(h<5?'Working late?':h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+' '+(left?left+(left===1?' task':' tasks')+' left on today\'s list.':'Nothing left on today\'s list.');};
+const tick = () => {hello();
   const d = new Date(), h = d.getHours();
   $('#time').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   $('#date').textContent = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
-  $('#hi').textContent = (h < 5 ? 'Working late?' : h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : 'Good evening.') + " Here's what's on your desk.";
-};
+  };
 tick(); setInterval(tick, 15000);
 
 /* ---------- toast + undo ---------- */
@@ -55,12 +55,14 @@ const meter = () => {
   $('#sum').textContent = `${d} of ${n} ${n === 1 ? 'task' : 'tasks'} done`;
   const nx = S.tasks.find(t => !t.done);
   $('#next').classList.toggle('done', !nx);
-  $('#nextT').textContent = nx ? nx.t : (n ? 'All done. Nice work.' : 'Nothing planned yet. Add a task below.');
+  $('#nextT').textContent = nx ? nx.t : (n ? 'All done. Nice work.' : 'Nothing planned yet. Add a task below.');hello();
 };
 const check = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const ICON_X='<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+const ICON_PIN='<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>';
 const renderTasks = () => {
   $('#tasks').innerHTML = S.tasks.length ? S.tasks.map((t, i) =>
-    `<li data-id="${esc(t.id)}" class="${t.done ? 'done' : ''}" style="animation-delay:${i * 40}ms"><button class="chk" aria-label="Mark done"><i>${check}</i></button><span class="tt">${esc(t.t)}</span><button class="x" aria-label="Delete task">✕</button></li>`
+    `<li data-id="${esc(t.id)}" class="${t.done ? 'done' : ''}"><button class="chk" aria-label="Mark done"><i>${check}</i></button><span class="tt">${esc(t.t)}</span><button class="x" aria-label="Delete task">${ICON_X}</button></li>`
   ).join('') : '<div class="empty">A clear desk. Add your first task.</div>';
   meter();
 };
@@ -109,7 +111,7 @@ $('#clearDone').onclick = () => {
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
 const renderLinks = () => {
   $('#links').innerHTML = S.links.length ? S.links.map((l, i) =>
-    `<a class="link" href="${/^https:\/\//i.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener" data-id="${esc(l.id)}" style="animation-delay:${i * 40}ms"><span class="ic">${esc((l.name[0] || '?').toUpperCase())}</span><div><b>${esc(l.name)}</b><small>${esc(host(l.url))}</small></div><button class="x" aria-label="Remove link">✕</button></a>`
+    `<a class="link" href="${/^https:\/\//i.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener" data-id="${esc(l.id)}"><span class="ic">${esc((l.name[0] || '?').toUpperCase())}</span><div><b>${esc(l.name)}</b><small>${esc(host(l.url))}</small></div><button class="x" aria-label="Remove link">${ICON_X}</button></a>`
   ).join('') : '<div class="empty" style="grid-column:1/-1">No links yet.</div>';
 };
 $('#links').onclick = e => {
@@ -139,7 +141,7 @@ const renderNotes = () => {
   const q = $('#nSearch').value.trim().toLowerCase();
   const list = S.notes.filter(n => n.text.toLowerCase().includes(q)).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.at - a.at);
   $('#notes').innerHTML = list.length ? list.map((n, i) =>
-    `<div class="note${n.pin ? ' pin' : ''}" data-id="${esc(n.id)}" style="animation-delay:${i * 50}ms">${esc(n.text)}<footer><span>${ago(n.at)}</span><div><button class="x pinb${n.pin ? ' on' : ''}" aria-label="${n.pin ? 'Unpin' : 'Pin'} note">★</button><button class="x del" aria-label="Delete note">✕</button></div></footer></div>`
+    `<div class="note${n.pin ? ' pin' : ''}" data-id="${esc(n.id)}">${esc(n.text)}<footer><span>${ago(n.at)}</span><div><button class="x pinb${n.pin ? ' on' : ''}" aria-label="${n.pin ? 'Unpin' : 'Pin'} note">${ICON_PIN}</button><button class="x del" aria-label="Delete note">${ICON_X}</button></div></footer></div>`
   ).join('') : `<div class="empty" style="column-span:all">${q ? 'No notes match.' : 'Nothing jotted down yet.'}</div>`;
 };
 $('#nForm').onsubmit = e => {
@@ -177,7 +179,7 @@ const toC = (v, u) => u === '°F' ? (v - 32) * 5 / 9 : u === 'K' ? v - 273.15 : 
 const fromC = (v, u) => u === '°F' ? v * 9 / 5 + 32 : u === 'K' ? v + 273.15 : v;
 const conv = () => {
   const v = parseFloat($('#cVal').value), f = $('#cFrom').value, t = $('#cTo').value;
-  if (isNaN(v)) { $('#cOut').innerHTML = '–'; return; }
+  if (isNaN(v)) { $('#cOut').innerHTML = ''; return; }
   const r = cat === 'Temperature' ? fromC(toC(v, f), t) : v * U[cat][f] / U[cat][t];
   $('#cOut').innerHTML = `${esc(nice(r))} <small>${esc(t)}</small>`;
 };

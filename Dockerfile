@@ -1,11 +1,11 @@
-# My desk — container image
+# My desk container image
 # Small official Node.js image based on Alpine Linux
 FROM node:22-alpine
 
 # Run in production mode
 ENV NODE_ENV=production \
-    PORT=3000 \
-    DATA_FILE=/app/data/data.json
+  PORT=3000 \
+  DATA_FILE=/app/data/data.json
 
 WORKDIR /app
 
